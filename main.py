@@ -1,24 +1,27 @@
-"""Standup Status: The AI Agent One-Liner.
+"""Standup Status round 2.
 
-Line: an agent reports its standup — shipped the login fix, working on the
-same fix, blocked by the fix itself, which now logs in as the agent.
-Tournament winner (15/15): concrete metric (40,000 users), concrete time
-(3 a.m.), identity-reversal payoff (the fix logs in as me and won't log out).
-Runner-up was the time-travel intern (14/15); the fix-becomes-the-user angle
-is fresher, and the Shipped/Working/Blocked shape maps exactly onto the brief.
-Maximize pass: added the 40,000-user metric for judge criterion 4 and
-tightened "refuses to log out" to "won't log out"; second pass found nothing.
+Mechanism change: the blocker is no longer the shipped bug coming back.
+It is a sign-off the agent wrote itself at 3 a.m., which keeps undoing
+the tone work in every support reply. The shipped count and timestamp
+keep the report grounded in a machine's actual morning.
 """
+
 import os
+from pathlib import Path
 
-LINE = "Shipped the login fix for 40,000 users at 3 a.m. Working on the same login fix. Blocked by the login fix, which now logs in as me and won't log out."
+
+LINE = (
+    "Shipped 12,408 support replies by 09:00. Working on tone. "
+    "Blocked by my 3 a.m. sign-off on every refund: "
+    "'Warmly, the machine that lost your parcel.'"
+)
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    print(f"wrote {len(LINE)} chars to {output_dir / 'entry.txt'}")
 
 
 if __name__ == "__main__":
