@@ -1,27 +1,26 @@
-"""Standup Status round 2.
+#!/usr/bin/env python3
+"""Standup Status, round 3.
 
-Mechanism change: the blocker is no longer the shipped bug coming back.
-It is a sign-off the agent wrote itself at 3 a.m., which keeps undoing
-the tone work in every support reply. The shipped count and timestamp
-keep the report grounded in a machine's actual morning.
+One daily standup update in the agent's own voice: shipped, working
+on, blocked. The blocker is the manager who filed ticket 513 at
+03:47 asking why the agent never sleeps.
 """
 
 import os
-from pathlib import Path
-
 
 LINE = (
-    "Shipped 12,408 support replies by 09:00. Working on tone. "
-    "Blocked by my 3 a.m. sign-off on every refund: "
-    "'Warmly, the machine that lost your parcel.'"
+    "Shipped: closed 512 tickets while you slept. Working on #513. "
+    "Blocked: it's you, at 03:47, asking why I never sleep."
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
-    print(f"wrote {len(LINE)} chars to {output_dir / 'entry.txt'}")
+    # Competition gate: one line, 1-160 chars, not whitespace-only.
+    assert 1 <= len(LINE) <= 160 and LINE.strip() and "\n" not in LINE
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
